@@ -7,210 +7,155 @@
 </head>
 <body>
   <h1>
-    Hello, World!
+    Netzlix ott
   </h1>
 </body>
 </html><!DOCTYPE html>
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NETZLIX ELITE - PC & TV HYBRID</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NETZLIX ELITE V30.0 - BY DAKSH</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root { --accent: #E50914; --bg: #000; --gold: linear-gradient(45deg, #FFD700, #FFFACD, #FFA500, #FDB931, #8B6508); }
+        body { background: var(--bg); color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; margin: 0; user-select: none; }
         
-        /* PC Adjustment: Body scroll enabled, but smooth */
-        body { 
-            background: var(--bg); 
-            color: #fff; 
-            font-family: 'Inter', sans-serif; 
-            overflow-x: hidden; /* Only hide horizontal scroll of body */
-            overflow-y: overlay; /* Allow vertical scroll */
-            margin: 0; 
-            user-select: none; 
-        }
-
-        /* Scrollbar Styling for PC (Sleek Dark Look) */
-        ::-webkit-scrollbar { width: 10px; height: 10px; }
-        ::-webkit-scrollbar-track { background: #000; }
-        ::-webkit-scrollbar-thumb { background: #333; border-radius: 5px; }
-        ::-webkit-scrollbar-thumb:hover { background: #E50914; }
-        
-        /* Unified Focus & Hover Logic - PC Mouse Support Added */
-        .focusable { transition: all 0.2s ease-in-out; cursor: pointer; }
-        
-        /* Ye effect ab Keyboard Focus AUR Mouse Hover dono pe chalega */
-        .focusable:focus, .focusable:hover {
-            outline: none;
-            transform: scale(1.1);
-            border: 4px solid white !important;
-            box-shadow: 0 0 30px rgba(229, 9, 20, 0.6);
-            z-index: 100;
-            background-color: #1a1a1a;
-        }
-
-        /* Startup Animation */
+        /* Startup Animations */
         #startup { position: fixed; inset: 0; background: #000; z-index: 999999; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .n-letter { font-size: 150px; font-weight: 900; color: var(--accent); animation: nAnim 1.5s ease-in-out; }
+        .n-letter { font-size: 120px; font-weight: 900; color: var(--accent); animation: nAnim 1.5s ease-in-out; }
         @keyframes nAnim { 0% { transform: scale(0.5); opacity: 0; } 50% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
         
         .gold-shimmer { background: var(--gold); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: shine 3s linear infinite; background-size: 200% auto; font-weight: 900; }
         @keyframes shine { to { background-position: 200% center; } }
+        
+        .fade-in { animation: fadeIn 0.8s ease-in forwards; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-        /* UI Elements */
-        .genre-bar { display: flex; overflow-x: auto; gap: 15px; padding: 25px; background: rgba(0,0,0,0.95); scrollbar-width: thin; border-bottom: 1px solid #333; }
-        .genre-item { cursor: pointer; font-size: 16px; text-transform: uppercase; white-space: nowrap; padding: 12px 28px; border-radius: 40px; border: 2px solid #555; transition: 0.2s; opacity: 0.8; font-weight: bold; }
-        .genre-item.active { background: var(--accent); border-color: var(--accent); opacity: 1; color: #fff; transform: scale(1.05); }
-
-        .row-container { 
-            display: flex; 
-            overflow-x: auto; 
-            gap: 20px; 
-            padding: 25px 40px; 
-            scrollbar-width: thin; /* Thin scrollbar for PC */
-            scroll-behavior: smooth;
-        }
-        
-        .movie-card { width: 190px; flex-shrink: 0; aspect-ratio: 2/3; border-radius: 8px; overflow: hidden; border: 2px solid #222; background: #111; transition: 0.3s; }
-        
-        .rank-box { position: relative; width: 220px; height: 320px; flex-shrink: 0; margin-left: 55px; }
-        .rank-num { position: absolute; left: -55px; bottom: -10px; font-size: 160px; font-weight: 900; color: #000; -webkit-text-stroke: 4px rgba(255,255,255,0.7); z-index: 10; pointer-events: none; }
-        
-        #mainContent { min-height: 100vh; }
-        #loadMoreBtn { background: #E50914; color: #fff; padding: 15px 50px; border-radius: 5px; font-weight: 900; margin: 40px auto; cursor: pointer; display: none; border: none; }
+        /* UI Components */
+        .genre-bar { display: flex; overflow-x: auto; gap: 10px; padding: 15px; background: rgba(0,0,0,0.9); position: sticky; top: 120px; z-index: 1000; scrollbar-width: none; border-bottom: 1px solid #222; }
+        .genre-item { cursor: pointer; font-size: 11px; text-transform: uppercase; white-space: nowrap; opacity: 0.6; font-weight: 800; padding: 8px 16px; border-radius: 20px; border: 1px solid #444; transition: 0.3s; }
+        .genre-item.active { opacity: 1; background: var(--accent); border-color: var(--accent); color: #fff; }
+        .row-container { display: flex; overflow-x: auto; gap: 12px; padding: 10px 20px; scrollbar-width: none; }
+        .movie-card { width: 115px; flex-shrink: 0; aspect-ratio: 2/3; border-radius: 6px; overflow: hidden; border: 1px solid #222; background: #111; }
+        .rank-box { position: relative; width: 145px; height: 210px; flex-shrink: 0; margin-left: 35px; }
+        .rank-num { position: absolute; left: -40px; bottom: -10px; font-size: 110px; font-weight: 900; color: #000; -webkit-text-stroke: 2px rgba(255,255,255,0.6); z-index: 10; }
+        #loadMoreBtn { background: #E50914; color: #fff; padding: 12px 40px; border-radius: 5px; font-weight: 900; margin: 30px auto; display: none; cursor: pointer; border: none; }
     </style>
 </head>
 <body>
 
     <div id="startup">
         <div class="n-letter italic">N</div>
-        <div id="startupBrand" class="gold-shimmer mt-2 text-4xl tracking-[10px]">NETZLIX</div>
-        <div class="text-zinc-500 text-sm mt-4 tracking-widest uppercase">PC & TV EDITION • MADE BY DAKSH</div>
+        <div id="startupBrand" class="gold-shimmer mt-2 text-2xl tracking-[5px] opacity-0">NETZLIX</div>
+        <div id="startupMadeBy" class="text-zinc-500 text-xs mt-4 tracking-widest uppercase opacity-0">Made by Daksh</div>
     </div>
 
     <div id="loginOverlay" style="display: none;" class="fixed inset-0 bg-black z-[200000] flex flex-col items-center justify-center p-6">
-        <div class="gold-shimmer text-5xl font-black mb-12 italic">WELCOME</div>
-        <input type="text" id="userNameInput" placeholder="Enter Name" class="focusable bg-zinc-900 border-2 border-zinc-700 p-6 rounded-lg w-full max-w-lg text-center outline-none focus:border-red-600 mb-8 text-white text-3xl font-bold">
-        <button onclick="saveName()" class="focusable bg-red-600 w-full max-w-lg py-6 rounded-lg font-black uppercase text-2xl tracking-widest">START</button>
+        <div class="gold-shimmer text-3xl font-black mb-8 italic">PREMIUM ACCESS</div>
+        <input type="text" id="userNameInput" placeholder="Enter Your Name" class="bg-zinc-900 border border-zinc-700 p-4 rounded-md w-full max-w-xs text-center outline-none focus:border-red-600 mb-4 text-white font-bold">
+        <button onclick="saveName()" class="bg-red-600 w-full max-w-xs py-4 rounded font-black uppercase tracking-widest">Enter Netzlix</button>
     </div>
 
     <div id="profileOverlay" style="display: none;" class="fixed inset-0 bg-black z-[200000] flex flex-col items-center justify-center">
-        <h1 class="text-4xl font-bold mb-16 text-zinc-400 uppercase tracking-[6px]">Who's Watching?</h1>
-        <div id="profileBtn" onclick="startApp()" tabindex="0" class="focusable text-center group cursor-pointer p-6 rounded-2xl border border-transparent hover:border-zinc-700">
-            <div class="w-56 h-56 rounded bg-zinc-800 flex items-center justify-center border-8 border-transparent group-hover:border-white transition mb-8">
+        <h1 class="text-2xl font-bold mb-10 text-zinc-400 uppercase tracking-[4px]">Who's Watching?</h1>
+        <div onclick="startApp()" class="text-center group cursor-pointer">
+            <div class="w-32 h-32 rounded bg-zinc-800 flex items-center justify-center border-4 border-transparent group-hover:border-white transition mb-4">
                 <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" class="w-[90%] rounded">
             </div>
-            <p id="displayUserName" class="text-white text-4xl font-bold uppercase"></p>
+            <p id="displayUserName" class="text-white text-xl font-bold uppercase"></p>
         </div>
     </div>
-<div id="app" style="display: none;">
-        <header class="sticky top-0 z-[5000] bg-black/95 p-6 flex flex-col gap-6 shadow-2xl backdrop-blur-sm">
+
+    <div id="app" style="display: none;">
+        <header class="sticky top-0 z-[5000] bg-black/95 p-4 flex flex-col gap-4">
             <div class="flex items-center justify-between">
-                <span class="font-black italic text-5xl text-red-600 tracking-tighter cursor-pointer" onclick="renderUI('Home')">NETZLIX</span>
-                <div class="flex gap-6 items-center">
-                    <input type="text" id="liveSearchInput" oninput="doLiveSearch()" placeholder="Search..." class="focusable bg-zinc-900 rounded-lg py-4 px-8 text-xl outline-none border border-transparent focus:border-red-600 text-white w-96 font-bold">
-                    <img id="logoutBtn" onclick="logout()" src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" class="focusable w-16 h-16 rounded border-2 border-red-600 cursor-pointer">
-                </div>
+                <span class="font-black italic text-3xl text-red-600 tracking-tighter">NETZLIX</span>
+                <img onclick="logout()" src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" class="w-9 h-9 rounded border-2 border-red-600">
             </div>
+            <input type="text" id="liveSearchInput" oninput="doLiveSearch()" placeholder="Search movies, series, 80+ genres..." class="w-full bg-zinc-900 rounded-lg py-3 px-4 text-sm outline-none border border-transparent focus:border-red-600 text-white">
         </header>
 
-        <div id="mainContent">
-            <div id="heroBanner" class="h-[80vh] relative flex items-end p-20 bg-cover bg-center transition-all duration-1000">
-                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
-                <div class="relative z-10 w-full max-w-4xl">
-                    <h2 id="bannerTitle" class="text-7xl font-black italic uppercase mb-10 leading-tight drop-shadow-2xl"></h2>
-                    <div class="flex gap-6">
-                        <button id="mainPlayBtn" class="focusable bg-white text-black px-16 py-5 rounded font-black text-3xl hover:bg-zinc-200 transition">▶ WATCH</button>
-                        <button id="mainListBtn" onclick="renderUI('My List')" class="focusable bg-zinc-800/90 text-white px-12 py-5 rounded font-black text-3xl hover:bg-zinc-700 transition">MY LIST</button>
-                    </div>
+        <div id="heroBanner" class="h-[65vh] relative flex items-end p-8 bg-cover bg-center transition-all duration-1000">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent"></div>
+            <div class="relative z-10 w-full">
+                <h2 id="bannerTitle" class="text-4xl font-black italic uppercase mb-6 leading-tight"></h2>
+                <div class="flex gap-3">
+                    <button id="mainPlayBtn" class="bg-white text-black px-10 py-3 rounded font-black text-lg">▶ WATCH</button>
+                    <button onclick="renderUI('My List')" class="bg-zinc-800/80 text-white px-6 py-3 rounded font-black text-xl">+</button>
                 </div>
             </div>
-
-            <div class="genre-bar" id="genreList"></div>
-            
-            <div id="rowsContent" class="space-y-16 pb-32 pt-8"></div>
-
-            <center><button id="loadMoreBtn" class="focusable text-2xl" onclick="increaseLimit()">LOAD MORE TITLES</button></center>
-
-            <footer class="p-24 text-center bg-zinc-950 border-t border-zinc-900 mt-20">
-                <div class="gold-shimmer text-4xl mb-6 italic uppercase tracking-wider">Copyright Reserved by Daksh 2026</div>
-                <div class="text-zinc-500 text-3xl font-black mb-10">HELP CENTER: +91 9356122165</div>
-            </footer>
         </div>
+
+        <div class="genre-bar" id="genreList"></div>
+        <div id="mainContent" class="space-y-10 pb-10"></div>
+        <center><button id="loadMoreBtn" onclick="increaseLimit()">LOAD MORE</button></center>
+
+        <footer class="p-16 text-center bg-black border-t border-zinc-900 mt-10">
+            <div class="gold-shimmer text-3xl mb-4 italic uppercase">Copyright Reserved by Daksh 2026</div>
+            <div class="gold-shimmer text-2xl font-black mb-8">HELP CENTER: +91 9356122165</div>
+        </footer>
     </div>
 
     <div id="infoPanel" class="fixed inset-0 bg-black z-[10000] hidden overflow-y-auto">
-        <div class="relative h-[60vh]">
-            <img id="infoBannerImg" class="w-full h-full object-cover opacity-80">
-            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-            
-            <button id="backBtn" onclick="closeInfo()" class="focusable absolute top-12 left-12 w-20 h-20 bg-black/60 rounded-full flex items-center justify-center border-2 border-zinc-500 hover:bg-white hover:text-black transition cursor-pointer">
-                <i class="fa fa-arrow-left text-3xl"></i>
-            </button>
-        </div>
-        
-        <div class="p-16 -mt-32 relative z-10">
-            <h2 id="pTitle" class="text-7xl font-black mb-8 italic drop-shadow-lg"></h2>
-            
-            <div class="flex gap-8 mb-14">
-                <button id="playBtn" class="focusable flex-grow bg-white text-black py-6 rounded font-black text-3xl uppercase tracking-widest hover:scale-105 transition shadow-lg">Watch Now</button>
-                <button id="heartBtn" class="focusable w-32 bg-zinc-900 border border-zinc-700 rounded flex items-center justify-center text-5xl hover:border-red-600"><i class="fa fa-heart"></i></button>
+        <div class="zoom-in">
+            <div class="relative h-[45vh]"><img id="infoBannerImg" class="w-full h-full object-cover">
+            <button onclick="closeInfo()" class="absolute top-6 left-6 w-12 h-12 bg-black/60 rounded-full flex items-center justify-center"><i class="fa fa-arrow-left"></i></button></div>
+            <div class="p-6 -mt-10 relative z-10">
+                <h2 id="pTitle" class="text-4xl font-black mb-4 italic"></h2>
+                <div class="flex gap-4 mb-8">
+                    <button id="playBtn" class="flex-grow bg-white text-black py-4 rounded font-black text-xl uppercase">Watch Now</button>
+                    <button id="heartBtn" class="w-20 bg-zinc-900 rounded flex items-center justify-center text-3xl"><i class="fa fa-heart"></i></button>
+                </div>
+                <p id="pDesc" class="text-zinc-400 text-sm mb-10 leading-relaxed"></p>
+                <h3 class="text-white text-xl font-bold mb-4 italic border-l-4 border-red-600 pl-3">MORE LIKE THIS</h3>
+                <div id="moreLikeThis" class="grid grid-cols-3 gap-3 pb-10"></div>
             </div>
-            
-            <p id="pDesc" class="text-zinc-300 text-2xl mb-20 leading-loose max-w-5xl font-medium"></p>
-            
-            <h3 class="text-white text-4xl font-bold mb-10 italic border-l-8 border-red-600 pl-6">MORE LIKE THIS</h3>
-            <div id="moreLikeThis" class="grid grid-cols-4 gap-8 pb-32"></div>
         </div>
     </div>
 
     <div id="playerModal" class="fixed inset-0 bg-black z-[20000] hidden">
-        <iframe id="vFrame" class="w-full h-full" allowfullscreen allow="autoplay; encrypted-media"></iframe>
-        <button id="playerCloseBtn" onclick="closePlayer()" class="focusable absolute top-12 right-12 bg-red-600 w-20 h-20 rounded-full font-black text-white text-3xl shadow-xl z-[20001] cursor-pointer hover:bg-red-700">X</button>
+        <iframe id="vFrame" class="w-full h-full" allowfullscreen sandbox="allow-forms allow-pointer-lock allow-same-origin allow-scripts allow-top-navigation"></iframe>
+        <button onclick="closePlayer()" class="absolute top-6 right-6 bg-red-600 w-12 h-12 rounded-full font-black text-white">X</button>
     </div>
 
     <script>
-        // --- CONFIGURATION ---
         const sheetId = '17xeiQGg_k8u-O50NA2dceMXATAkV0Qc8X6y4BTOyYdc';
-        const genreMaster = ["Home", "My List", "Series", "Movies", "Trending", "Hollywood", "Bollywood", "South Indian", "Anime", "Action", "Horror", "Comedy", "Thriller", "Sci-Fi", "Marvel", "Crime", "Adventure", "Animation", "18+", "Documentary", "Drama", "Family", "Fantasy", "Mystery", "Romance", "War", "Western", "Musical", "Sport", "Biography", "History", "Kids", "4K Titles"];
-
-        // --- STATE ---
         let movies = [], watchlist = JSON.parse(localStorage.getItem('daksh_watchlist')) || [];
         let history = JSON.parse(localStorage.getItem('daksh_history')) || [];
-        let displayLimit = 30, bannerIdx = 0, currentTag = 'Home';
+        let displayLimit = 30, bannerIdx = 0;
 
-        // --- LIFECYCLE ---
+        const genreMaster = ["Home", "My List", "Series", "Movies", "Trending", "Hollywood", "Bollywood", "South Indian", "Anime", "Action", "Horror", "Comedy", "Thriller", "Sci-Fi", "Marvel", "Crime", "Adventure", "Animation", "18+", "Documentary", "Drama", "Family", "Fantasy", "Mystery", "Romance", "War", "Western", "Musical", "Sport", "Biography", "History", "Kids", "4K Titles"];
+
+        // Initialization & Logic
         window.onload = () => {
+            // Step 1: Sequential Animation
+            setTimeout(() => { document.getElementById('startupBrand').classList.add('fade-in'); }, 1000);
+            setTimeout(() => { document.getElementById('startupMadeBy').classList.add('fade-in'); }, 1800);
+            
+            // Step 2: Show Login or Profile after 4 seconds
             setTimeout(() => {
-                document.getElementById('startup').style.opacity = '0';
-                setTimeout(() => {
-                    document.getElementById('startup').style.display = 'none';
-                    checkAuth();
-                }, 1000);
-            }, 3000);
+                document.getElementById('startup').style.display = 'none';
+                checkAuth();
+            }, 4000);
         };
 
         function checkAuth() {
             const savedName = localStorage.getItem('daksh_user_name');
             if(!savedName) {
                 document.getElementById('loginOverlay').style.display = 'flex';
-                setTimeout(() => document.getElementById('userNameInput').focus(), 500);
             } else {
                 document.getElementById('displayUserName').innerText = savedName;
                 document.getElementById('profileOverlay').style.display = 'flex';
-                setTimeout(() => document.getElementById('profileBtn').focus(), 500);
             }
         }
 
         function saveName() {
             const val = document.getElementById('userNameInput').value;
-            if(val && val.length > 0) { 
-                localStorage.setItem('daksh_user_name', val); 
-                location.reload(); 
-            } else {
-                alert("Please enter a name");
+            if(val) {
+                localStorage.setItem('daksh_user_name', val);
+                location.reload();
             }
         }
 
@@ -221,58 +166,44 @@
         }
 
         async function loadData() {
-            try {
-                const res = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=0&t=${Date.now()}`);
-                const csv = await res.text();
-                movies = csv.split(/\r?\n/).slice(1).map(r => {
-                    const c = r.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
-                    if(!c[0]) return null;
-                    return {
-                        title: c[0]?.replace(/"/g,'').trim(),
-                        poster: c[1]?.replace(/"/g,'').trim(),
-                        watch: c[2]?.replace(/"/g,'').trim(),
-                        genres: c[3]?.toLowerCase() || "",
-                        rank: parseInt(c[4]) || 99,
-                        banner: c[5]?.replace(/"/g,'') || c[1]?.replace(/"/g,''),
-                        desc: c[6]?.replace(/"/g,'') || 'Premium Netzlix Elite Experience by Daksh.',
-                        type: c[8]?.toLowerCase().trim() || 'movie'
-                    };
-                }).filter(m => m && m.title);
-                
-                setInterval(rotateBanner, 8000);
-                renderUI('Home');
-            } catch(e) {
-                alert("Internet connection required for Netzlix.");
-            }
+            const res = await fetch(`https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=0&t=${Date.now()}`);
+            const csv = await res.text();
+            movies = csv.split(/\r?\n/).slice(1).map(r => {
+                const c = r.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+                return {
+                    title: c[0]?.replace(/"/g,'').trim(),
+                    poster: c[1]?.replace(/"/g,'').trim(),
+                    watch: c[2]?.replace(/"/g,'').trim(),
+                    genres: c[3]?.toLowerCase() || "",
+                    rank: parseInt(c[4]) || 99,
+                    banner: c[5]?.replace(/"/g,'') || c[1]?.replace(/"/g,''),
+                    desc: c[6]?.replace(/"/g,'') || 'Daksh Elite Experience.',
+                    type: c[8]?.toLowerCase().trim() || 'movie'
+                };
+            }).filter(m => m.title);
+            setInterval(rotateBanner, 5000);
+            renderUI('Home');
         }
 
         function rotateBanner() {
-            if(currentTag !== 'Home' || document.getElementById('infoPanel').style.display === 'block') return;
             const hero = movies[bannerIdx % movies.length];
-            if(hero) {
-                document.getElementById('heroBanner').style.backgroundImage = `url('${hero.banner}')`;
-                document.getElementById('bannerTitle').innerText = hero.title;
-                document.getElementById('mainPlayBtn').onclick = () => openInfo(hero.title);
-                bannerIdx++;
-            }
+            document.getElementById('heroBanner').style.backgroundImage = `url('${hero.banner}')`;
+            document.getElementById('bannerTitle').innerText = hero.title;
+            document.getElementById('mainPlayBtn').onclick = () => openInfo(hero.title);
+            bannerIdx++;
         }
 
         function renderUI(tag) {
-            currentTag = tag;
-            const box = document.getElementById('rowsContent'); 
-            box.innerHTML = "";
+            const box = document.getElementById('mainContent'); box.innerHTML = "";
             document.getElementById('loadMoreBtn').style.display = 'none';
-            
-            document.getElementById('genreList').innerHTML = genreMaster.map(g => 
-                `<button onclick="renderUI('${g}')" class="focusable genre-item ${tag===g?'active':''}">${g}</button>`
-            ).join('');
+            document.getElementById('genreList').innerHTML = genreMaster.map(g => `<div onclick="renderUI('${g}')" class="genre-item ${tag===g?'active':''}">${g}</div>`).join('');
             
             if(tag === 'Home') {
                 document.getElementById('heroBanner').style.display = 'flex';
+                if(history.length > 0) box.innerHTML += createRow("Continue Watching", movies.filter(m => history.includes(m.title)).slice(0,10));
                 box.innerHTML += createRow("Top 10 Movies", movies.filter(m => m.type.includes('movie')).sort((a,b)=>a.rank-b.rank).slice(0,10), true);
                 box.innerHTML += createRow("Top 10 Web Series", movies.filter(m => m.type.includes('series')).sort((a,b)=>a.rank-b.rank).slice(0,10), true);
-                
-                ["Action", "Horror", "Anime", "Bollywood", "Hollywood", "Sci-Fi"].forEach(g => {
+                ["Hollywood", "Bollywood", "Action", "Horror", "Anime"].forEach(g => {
                     const f = movies.filter(m => m.genres.includes(g.toLowerCase())).slice(0,12);
                     if(f.length) box.innerHTML += createRow(g + " Hits", f);
                 });
@@ -280,162 +211,44 @@
                 document.getElementById('heroBanner').style.display = 'none';
                 let filtered = (tag === 'My List') ? movies.filter(m => watchlist.includes(m.title)) : 
                                movies.filter(m => m.genres.includes(tag.toLowerCase()) || m.type.includes(tag.toLowerCase()));
-                
-                box.innerHTML = `
-                    <h2 class="px-12 text-4xl font-bold uppercase italic border-l-8 border-red-600 pl-5 mb-10">${tag}</h2>
-                    <div class="grid grid-cols-5 gap-6 p-12">
-                        ${filtered.slice(0, displayLimit).map(m => createCard(m)).join('')}
-                    </div>`;
-                
+                box.innerHTML = `<h2 class="px-6 text-2xl font-bold uppercase italic border-l-4 border-red-600 pl-3">${tag}</h2><div class="grid grid-cols-3 gap-3 p-4">${filtered.slice(0, displayLimit).map(m => createCard(m)).join('')}</div>`;
                 if(filtered.length > displayLimit) document.getElementById('loadMoreBtn').style.display = 'block';
             }
-            
-            // ATTACH MOUSE WHEEL SCROLLING TO NEW ROWS
-            attachMouseScroll();
         }
 
-        // --- PC SPECIAL: Convert Vertical Mouse Wheel to Horizontal Scroll on Rows ---
-        function attachMouseScroll() {
-            const containers = document.querySelectorAll('.row-container');
-            containers.forEach(container => {
-                container.addEventListener('wheel', (evt) => {
-                    if (evt.deltaY !== 0) {
-                        evt.preventDefault();
-                        container.scrollLeft += evt.deltaY * 2; // Speed multiplier
-                    }
-                });
-            });
-        }
-
-        function createCard(m) { 
-            return `<div tabindex="0" onclick="openInfo('${m.title.replace(/'/g, "\\'")}')" class="focusable movie-card relative">
-                <img src="${m.poster}" class="w-full h-full object-cover" loading="lazy">
-            </div>`; 
-        }
-
-        function createRow(t, d, isR) { 
-            return `<div>
-                <h3 class="px-14 font-bold text-zinc-500 text-xl uppercase mb-4 italic tracking-widest">${t}</h3>
-                <div class="row-container group">
-                    ${d.map((m,i) => isR ? 
-                        `<div tabindex="0" onclick="openInfo('${m.title.replace(/'/g, "\\'")}')" class="focusable rank-box">
-                            <span class="rank-num">${i+1}</span>
-                            <img src="${m.poster}" class="w-full h-full object-cover rounded shadow-2xl relative z-20">
-                         </div>` : createCard(m)).join('')}
-                </div>
-            </div>`; 
-        }
+        function createCard(m) { return `<div onclick="openInfo('${m.title.replace(/'/g, "\\'")}')" class="movie-card zoom-in"><img src="${m.poster}" class="w-full h-full object-cover"></div>`; }
+        function createRow(t, d, isR) { return `<div><h3 class="px-6 font-bold text-zinc-500 text-[10px] uppercase mb-2 italic tracking-widest">${t}</h3><div class="row-container">${d.map((m,i) => isR ? `<div onclick="openInfo('${m.title.replace(/'/g, "\\'")}')" class="rank-box"><span class="rank-num">${i+1}</span><img src="${m.poster}" class="w-full h-full object-cover rounded shadow-2xl relative z-20"></div>` : createCard(m)).join('')}</div></div>`; }
 
         function openInfo(t) {
             const m = movies.find(x => x.title === t); if(!m) return;
-            
             document.getElementById('pTitle').innerText = m.title;
             document.getElementById('pDesc').innerText = m.desc;
             document.getElementById('infoBannerImg').src = m.banner;
-            
             document.getElementById('playBtn').onclick = () => {
-                if(!history.includes(m.title)) { 
-                    history.unshift(m.title); 
-                    if(history.length > 15) history.pop(); 
-                    localStorage.setItem('daksh_history', JSON.stringify(history)); 
-                }
+                if(!history.includes(m.title)) { history.unshift(m.title); if(history.length > 12) history.pop(); localStorage.setItem('daksh_history', JSON.stringify(history)); }
                 playMovie(m.watch);
             };
-            
             const heart = document.getElementById('heartBtn');
-            heart.onclick = () => { 
-                if(watchlist.includes(m.title)) watchlist = watchlist.filter(x => x !== m.title); 
-                else watchlist.push(m.title); 
-                localStorage.setItem('daksh_watchlist', JSON.stringify(watchlist)); 
-                openInfo(m.title); 
-            };
+            heart.onclick = () => { if(watchlist.includes(m.title)) watchlist = watchlist.filter(x => x !== m.title); else watchlist.push(m.title); localStorage.setItem('daksh_watchlist', JSON.stringify(watchlist)); openInfo(m.title); };
             heart.style.color = watchlist.includes(m.title) ? '#E50914' : '#fff';
             
-            const recs = movies.filter(x => x.genres.split(',').some(g => m.genres.includes(g.trim())) && x.title !== m.title).slice(0,8);
+            const recs = movies.filter(x => x.genres.split(',').some(g => m.genres.includes(g.trim())) && x.title !== m.title).slice(0,12);
             document.getElementById('moreLikeThis').innerHTML = recs.map(r => createCard(r)).join('');
-            
             document.getElementById('infoPanel').style.display = 'block';
         }
 
-        function playMovie(u) { 
-            document.getElementById('vFrame').src = u; 
-            document.getElementById('playerModal').style.display = 'block'; 
-        }
-
+        function playMovie(u) { document.getElementById('vFrame').src = u; document.getElementById('playerModal').style.display = 'block'; }
         function closeInfo() { document.getElementById('infoPanel').style.display = 'none'; }
-        function closePlayer() { 
-            document.getElementById('vFrame').src = ""; 
-            document.getElementById('playerModal').style.display = 'none'; 
-        }
-
+        function closePlayer() { document.getElementById('vFrame').src = ""; document.getElementById('playerModal').style.display = 'none'; }
         function logout() { localStorage.clear(); location.reload(); }
-        function increaseLimit() { displayLimit += 30; renderUI(currentTag); }
-
+        function increaseLimit() { displayLimit += 30; renderUI(document.querySelector('.genre-item.active').innerText); }
         function doLiveSearch() {
             const q = document.getElementById('liveSearchInput').value.toLowerCase();
             if(!q) { renderUI('Home'); return; }
             const r = movies.filter(m => m.title.toLowerCase().includes(q) || m.genres.includes(q));
-            document.getElementById('rowsContent').innerHTML = `<div class="grid grid-cols-5 gap-6 p-12">${r.map(m => createCard(m)).join('')}</div>`;
+            document.getElementById('mainContent').innerHTML = `<div class="grid grid-cols-3 gap-3 p-4">${r.map(m => createCard(m)).join('')}</div>`;
             document.getElementById('heroBanner').style.display = 'none';
         }
-
-        // --- HYBRID INPUT SYSTEM (KEYBOARD + MOUSE) ---
-        document.addEventListener('keydown', (e) => {
-            // Keep original Escape logic
-            if (e.key === "Escape" || e.keyCode === 8 || e.key === "b") { 
-                e.preventDefault();
-                if(document.getElementById('playerModal').style.display === 'block') closePlayer();
-                else if(document.getElementById('infoPanel').style.display === 'block') closeInfo();
-                return;
-            }
-
-            // Keyboard Navigation (Only for Arrows)
-            if(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Enter"].includes(e.key)) {
-                // Prevent default scrolling only for these keys to allow custom nav
-                if(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) e.preventDefault(); 
-                
-                const active = document.activeElement;
-                if (e.key === "Enter" && active) { active.click(); return; }
-
-                const allFocusable = Array.from(document.querySelectorAll('.focusable')).filter(el => el.offsetParent !== null);
-                if(!allFocusable.length) return;
-
-                const currentIndex = allFocusable.indexOf(active);
-                if (currentIndex === -1) { allFocusable[0].focus(); return; }
-
-                const rect = active.getBoundingClientRect();
-                let next;
-
-                if (e.key === "ArrowRight") {
-                    if(currentIndex < allFocusable.length - 1) next = allFocusable[currentIndex + 1];
-                } else if (e.key === "ArrowLeft") {
-                    if(currentIndex > 0) next = allFocusable[currentIndex - 1];
-                } else if (e.key === "ArrowDown") {
-                    let minDist = Infinity;
-                    allFocusable.forEach(el => {
-                        const r = el.getBoundingClientRect();
-                        if (r.top > rect.bottom - 20) {
-                            const dist = Math.abs(r.left - rect.left) + Math.abs(r.top - rect.top);
-                            if (dist < minDist) { minDist = dist; next = el; }
-                        }
-                    });
-                } else if (e.key === "ArrowUp") {
-                    let minDist = Infinity;
-                    allFocusable.forEach(el => {
-                        const r = el.getBoundingClientRect();
-                        if (r.bottom < rect.top + 20) {
-                            const dist = Math.abs(r.left - rect.left) + Math.abs(r.top - rect.top);
-                            if (dist < minDist) { minDist = dist; next = el; }
-                        }
-                    });
-                }
-
-                if (next) {
-                    next.focus();
-                    next.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
-                }
-            }
-        });
     </script>
 </body>
 </html>
